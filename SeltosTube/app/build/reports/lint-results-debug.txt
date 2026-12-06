@@ -1,0 +1,136 @@
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build.gradle.kts:13: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 34
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build.gradle.kts:34: Warning: A newer version of androidx.car.app:app than 1.4.0 is available: 1.7.0 [GradleDependency]
+    implementation("androidx.car.app:app:1.4.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build.gradle.kts:36: Warning: A newer version of androidx.car.app:app-projected than 1.4.0 is available: 1.7.0 [GradleDependency]
+    implementation("androidx.car.app:app-projected:1.4.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\TubeCarAppService.kt:23: Warning: The resource @array/hosts_allowlist_sample is marked as private in androidx.car.app:app:1.4.0 [PrivateResource]
+                .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample)
+                                                          ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PrivateResource":
+   Private resources should not be referenced; the may not be present
+   everywhere, and even where they are they may disappear without notice.
+
+   To fix this, copy the resource into your own project instead.
+
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:41: Warning: Exported service does not require permission [ExportedService]
+        <service
+         ~~~~~~~
+
+   Explanation for issues of type "ExportedService":
+   Exported services (services which either set exported=true or contain an
+   intent-filter and do not specify exported=false) should define a permission
+   that an entity must have in order to launch the service or bind to it.
+   Without this, any application can use this service.
+
+   https://goo.gle/ExportedService
+
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:6: Warning: Do not place Android context classes in static fields (static reference to CarBrowser which has field webView pointing to WebView); this is a memory leak [StaticFieldLeak]
+/** Shared link between the phone screen and the car screen (same app process). */
+^
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:10: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    var webView: WebView? = null
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Type a YouTube search or paste a link, then tap the button. " +
+                   ^
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Type a YouTube search or paste a link, then tap the button. " +
+                   ^
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Type a YouTube search or paste a link, then tap the button. " +
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:29: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                "Open SeltosTube on the car screen to watch.\n\n" +
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:29: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "Open SeltosTube on the car screen to watch.\n\n" +
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:30: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "Video is hidden while the car is moving. Watch only when parked."
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:38: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val send = Button(this).apply { text = "Show on car screen" }
+                                                ~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:40: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "\nRecent searches"
+                   ~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "\nRecent searches"
+                      ~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:101: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                text = "Clear recent"
+                        ~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+                                                 ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+                                                                         ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 21 warnings

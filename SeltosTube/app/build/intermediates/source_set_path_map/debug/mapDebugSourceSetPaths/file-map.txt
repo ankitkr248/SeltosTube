@@ -1,0 +1,15 @@
+com.example.seltostube.app-lifecycle-runtime-2.3.1-0 C:\Users\Ankit\.gradle\caches\transforms-4\1a144c5cb804b0367eaa3e9d66279395\transformed\lifecycle-runtime-2.3.1\res
+com.example.seltostube.app-annotation-experimental-1.3.1-1 C:\Users\Ankit\.gradle\caches\transforms-4\1a9e19123d90248a21bb810faa2b080d\transformed\annotation-experimental-1.3.1\res
+com.example.seltostube.app-media-1.6.0-2 C:\Users\Ankit\.gradle\caches\transforms-4\58afd90717fb111ef837188b1a71e9b7\transformed\media-1.6.0\res
+com.example.seltostube.app-app-projected-1.4.0-3 C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\res
+com.example.seltostube.app-savedstate-1.1.0-4 C:\Users\Ankit\.gradle\caches\transforms-4\9333e29b4502d75ef0ce01b704502307\transformed\savedstate-1.1.0\res
+com.example.seltostube.app-core-1.7.0-5 C:\Users\Ankit\.gradle\caches\transforms-4\a9a7546644bb7616dc6bc8ba1c28cb86\transformed\core-1.7.0\res
+com.example.seltostube.app-app-1.4.0-6 C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\res
+com.example.seltostube.app-lifecycle-viewmodel-2.3.0-7 C:\Users\Ankit\.gradle\caches\transforms-4\f6b4c569a4c599f8c22cf6b1b6226c39\transformed\lifecycle-viewmodel-2.3.0\res
+com.example.seltostube.app-pngs-8 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build\generated\res\pngs\debug
+com.example.seltostube.app-resValues-9 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build\generated\res\resValues\debug
+com.example.seltostube.app-packageDebugResources-10 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.seltostube.app-packageDebugResources-11 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.seltostube.app-debug-12 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.seltostube.app-debug-13 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\debug\res
+com.example.seltostube.app-main-14 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\res

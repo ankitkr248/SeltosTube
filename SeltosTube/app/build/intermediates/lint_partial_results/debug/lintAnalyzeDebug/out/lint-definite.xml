@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.2" type="incidents">
+
+    <incident
+        id="ExportedService"
+        severity="warning"
+        message="Exported service does not require permission">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set permission"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="permission"
+                value="TODO"
+                point="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set exported=&quot;false&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="exported"
+                value="false"/>
+        </fix-alternatives>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="41"
+            column="10"
+            startOffset="1718"
+            endLine="41"
+            endColumn="17"
+            endOffset="1725"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/CarBrowser.kt"
+            line="10"
+            column="5"
+            startOffset="239"
+            endLine="10"
+            endColumn="33"
+            endOffset="267"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields (static reference to `CarBrowser` which has field `webView` pointing to `WebView`); this is a memory leak">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/CarBrowser.kt"
+            line="6"
+            column="1"
+            startOffset="86"
+            endLine="51"
+            endColumn="2"
+            endOffset="1908"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="28"
+            column="20"
+            startOffset="899"
+            endLine="30"
+            endColumn="83"
+            endOffset="1114"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="28"
+            column="20"
+            startOffset="899"
+            endLine="29"
+            endColumn="66"
+            endOffset="1029"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="28"
+            column="21"
+            startOffset="900"
+            endLine="28"
+            endColumn="81"
+            endOffset="960"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="29"
+            column="17"
+            startOffset="980"
+            endLine="29"
+            endColumn="66"
+            endOffset="1029"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="29"
+            column="18"
+            startOffset="981"
+            endLine="29"
+            endColumn="61"
+            endOffset="1024"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="30"
+            column="18"
+            startOffset="1049"
+            endLine="30"
+            endColumn="82"
+            endOffset="1113"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="38"
+            column="49"
+            startOffset="1387"
+            endLine="38"
+            endColumn="67"
+            endOffset="1405"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="40"
+            column="20"
+            startOffset="1473"
+            endLine="40"
+            endColumn="39"
+            endOffset="1492"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="40"
+            column="23"
+            startOffset="1476"
+            endLine="40"
+            endColumn="38"
+            endOffset="1491"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/MainActivity.kt"
+            line="101"
+            column="25"
+            startOffset="3621"
+            endLine="101"
+            endColumn="37"
+            endOffset="3633"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/PlayerScreen.kt"
+            line="127"
+            column="20"
+            startOffset="4994"
+            endLine="127"
+            endColumn="89"
+            endOffset="5063"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/PlayerScreen.kt"
+            line="127"
+            column="21"
+            startOffset="4995"
+            endLine="127"
+            endColumn="48"
+            endOffset="5022"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/PlayerScreen.kt"
+            line="127"
+            column="50"
+            startOffset="5024"
+            endLine="127"
+            endColumn="70"
+            endOffset="5044"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/seltostube/PlayerScreen.kt"
+            line="127"
+            column="74"
+            startOffset="5048"
+            endLine="127"
+            endColumn="88"
+            endOffset="5062"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="34"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="13"
+            column="9"
+            startOffset="255"
+            endLine="13"
+            endColumn="23"
+            endOffset="269"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.car.app:app than 1.4.0 is available: 1.7.0">
+        <fix-replace
+            description="Change to 1.7.0"
+            family="Update versions"
+            oldString="1.4.0"
+            replacement="1.7.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="34"
+            column="20"
+            startOffset="638"
+            endLine="34"
+            endColumn="48"
+            endOffset="666"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.car.app:app-projected than 1.4.0 is available: 1.7.0">
+        <fix-replace
+            description="Change to 1.7.0"
+            family="Update versions"
+            oldString="1.4.0"
+            replacement="1.7.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="36"
+            column="20"
+            startOffset="760"
+            endLine="36"
+            endColumn="58"
+            endOffset="798"/>
+    </incident>
+
+</incidents>
