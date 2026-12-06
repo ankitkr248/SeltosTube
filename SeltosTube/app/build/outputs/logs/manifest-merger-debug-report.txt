@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-50:12
-INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-50:12
-INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-50:12
-INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-50:12
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-70:12
+INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-70:12
+INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-70:12
+INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:2:1-70:12
 MERGED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:17:1-37:12
 MERGED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:17:1-41:12
 MERGED from [androidx.activity:activity:1.2.0] C:\Users\Ankit\.gradle\caches\transforms-4\a83b397b3e562a5a136817e07da0e0b6\transformed\activity-1.2.0\AndroidManifest.xml:17:1-24:12
@@ -42,9 +42,23 @@ uses-permission#com.google.android.gms.permission.CAR_SPEED
 ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:9:5-83
 	android:name
 		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:9:22-80
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:5-71
+	android:name
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:22-68
+queries
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:14:5-18:15
+MERGED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:23:5-28:15
+MERGED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:23:5-28:15
+intent#action:name:android.speech.RecognitionService
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:15:9-17:18
+action#android.speech.RecognitionService
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:16:13-72
+	android:name
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:16:21-69
 application
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:5-49:19
-INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:5-49:19
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:20:5-69:19
+INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:20:5-69:19
 MERGED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:23:5-35:19
 MERGED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:23:5-35:19
 MERGED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:30:5-39:19
@@ -58,71 +72,85 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\An
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.7.0] C:\Users\Ankit\.gradle\caches\transforms-4\a9a7546644bb7616dc6bc8ba1c28cb86\transformed\core-1.7.0\AndroidManifest.xml:24:18-86
 	android:label
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:14:9-35
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:23:9-35
 	android:hardwareAccelerated
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:15:9-43
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:24:9-43
 	android:icon
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:13:9-55
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:22:9-55
 	android:allowBackup
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:12:9-35
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:21:9-35
 meta-data#com.google.android.gms.car.application
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:17:9-19:59
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:26:9-28:59
 	android:resource
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:19:13-56
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:28:13-56
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:18:13-66
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:27:13-66
 meta-data#androidx.car.app.minCarApiLevel
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:20:9-22:33
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:9-31:33
 	android:value
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:22:13-30
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:31:13-30
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:21:13-59
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:13-59
 activity#com.example.seltostube.MainActivity
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:25:9-38:20
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:9-53:20
+	android:launchMode
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:37:13-43
 	android:exported
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:27:13-36
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:13-36
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:26:13-41
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:28:13-31:29
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:38:13-41:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:17-69
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:39:17-69
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:25-66
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:39:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:17-77
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:40:17-77
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:27-74
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:40:27-74
 intent-filter#action:name:android.intent.action.SEND+category:name:android.intent.category.DEFAULT+data:mimeType:text/plain
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:33:13-37:29
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:43:13-47:29
 action#android.intent.action.SEND
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:17-69
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:17-69
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:25-66
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:25-66
 category#android.intent.category.DEFAULT
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:17-76
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:17-76
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:27-73
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:27-73
 data
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:17-55
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:17-55
 	android:mimeType
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:23-52
-service#com.example.seltostube.TubeCarAppService
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:41:9-48:19
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:23-52
+intent-filter#action:name:android.media.action.MEDIA_PLAY_FROM_SEARCH+category:name:android.intent.category.DEFAULT
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:49:13-52:29
+action#android.media.action.MEDIA_PLAY_FROM_SEARCH
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:50:17-86
+	android:name
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:50:25-83
+activity#com.example.seltostube.SignInActivity
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:56:9-58:40
 	android:exported
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:43:13-36
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:58:13-37
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:42:13-46
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:57:13-43
+service#com.example.seltostube.TubeCarAppService
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:61:9-68:19
+	android:exported
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:63:13-36
+	android:name
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:62:13-46
 intent-filter#action:name:androidx.car.app.CarAppService+category:name:androidx.car.app.category.NAVIGATION
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:13-47:29
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:64:13-67:29
 action#androidx.car.app.CarAppService
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:17-73
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:65:17-73
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:25-70
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:65:25-70
 category#androidx.car.app.category.NAVIGATION
-ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:17-81
+ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:66:17-81
 	android:name
-		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:27-78
+		ADDED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:66:27-78
 uses-sdk
 INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml
@@ -179,8 +207,6 @@ ADDED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\
 		ADDED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:33:17-86
 	android:name
 		ADDED from [androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:32:17-97
-queries
-ADDED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:23:5-28:15
 provider#androidx.car.app.connection.provider
 ADDED from [androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:24:9-27:43
 	android:authorities

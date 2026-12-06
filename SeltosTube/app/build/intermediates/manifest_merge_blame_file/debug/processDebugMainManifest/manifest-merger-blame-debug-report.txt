@@ -18,133 +18,166 @@
 14    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
 14-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:7:5-71
 14-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:7:22-68
-15    <!-- Car speed: hide the video while the car is moving -->
+15    <!-- Car speed: hide the video while the car is moving (until "Allow video") -->
 16    <uses-permission android:name="com.google.android.gms.permission.CAR_SPEED" />
 16-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:9:5-83
 16-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:9:22-80
-17
-18    <queries>
-18-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:23:5-28:15
-19        <provider
-19-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:24:9-27:43
-20            android:name="androidx.car.app.connection.provider"
-20-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:25:13-64
-21            android:authorities="androidx.car.app.connection" />
-21-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:26:13-62
-22    </queries>
-23
-24    <application
-24-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:5-49:19
-25        android:allowBackup="true"
-25-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:12:9-35
-26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-26-->[androidx.core:core:1.7.0] C:\Users\Ankit\.gradle\caches\transforms-4\a9a7546644bb7616dc6bc8ba1c28cb86\transformed\core-1.7.0\AndroidManifest.xml:24:18-86
-27        android:debuggable="true"
-28        android:extractNativeLibs="false"
-29        android:hardwareAccelerated="true"
-29-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:15:9-43
-30        android:icon="@android:drawable/ic_media_play"
-30-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:13:9-55
-31        android:label="SeltosTube" >
-31-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:14:9-35
-32        <meta-data
-32-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:17:9-19:59
-33            android:name="com.google.android.gms.car.application"
-33-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:18:13-66
-34            android:resource="@xml/automotive_app_desc" />
-34-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:19:13-56
-35        <meta-data
-35-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:20:9-22:33
-36            android:name="androidx.car.app.minCarApiLevel"
-36-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:21:13-59
-37            android:value="2" />
-37-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:22:13-30
-38
-39        <!-- Phone screen: type a search or paste a link -->
-40        <activity
-40-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:25:9-38:20
-41            android:name="com.example.seltostube.MainActivity"
-41-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:26:13-41
-42            android:exported="true" >
-42-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:27:13-36
-43            <intent-filter>
-43-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:28:13-31:29
-44                <action android:name="android.intent.action.MAIN" />
-44-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:17-69
-44-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:25-66
+17    <!-- Voice search from the car screen's mic button -->
+18    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+18-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:5-71
+18-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:11:22-68
+19
+20    <!-- Lets the app find the phone's speech recognizer (Android 11+) -->
+21    <queries>
+21-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:14:5-18:15
+22        <intent>
+22-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:15:9-17:18
+23            <action android:name="android.speech.RecognitionService" />
+23-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:16:13-72
+23-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:16:21-69
+24        </intent>
+25
+26        <provider
+26-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:24:9-27:43
+27            android:name="androidx.car.app.connection.provider"
+27-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:25:13-64
+28            android:authorities="androidx.car.app.connection" />
+28-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:26:13-62
+29    </queries>
+30
+31    <application
+31-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:20:5-69:19
+32        android:allowBackup="true"
+32-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:21:9-35
+33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+33-->[androidx.core:core:1.7.0] C:\Users\Ankit\.gradle\caches\transforms-4\a9a7546644bb7616dc6bc8ba1c28cb86\transformed\core-1.7.0\AndroidManifest.xml:24:18-86
+34        android:debuggable="true"
+35        android:extractNativeLibs="false"
+36        android:hardwareAccelerated="true"
+36-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:24:9-43
+37        android:icon="@android:drawable/ic_media_play"
+37-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:22:9-55
+38        android:label="SeltosTube" >
+38-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:23:9-35
+39        <meta-data
+39-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:26:9-28:59
+40            android:name="com.google.android.gms.car.application"
+40-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:27:13-66
+41            android:resource="@xml/automotive_app_desc" />
+41-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:28:13-56
+42        <meta-data
+42-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:29:9-31:33
+43            android:name="androidx.car.app.minCarApiLevel"
+43-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:13-59
+44            android:value="2" />
+44-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:31:13-30
 45
-46                <category android:name="android.intent.category.LAUNCHER" />
-46-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:17-77
-46-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:30:27-74
-47            </intent-filter>
-48            <!-- "Share" a YouTube link to this app -->
-49            <intent-filter>
-49-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:33:13-37:29
-50                <action android:name="android.intent.action.SEND" />
-50-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:17-69
-50-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:25-66
-51
-52                <category android:name="android.intent.category.DEFAULT" />
-52-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:17-76
-52-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:27-73
+46        <!-- Phone screen: type a search or paste a link -->
+47        <activity
+47-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:34:9-53:20
+48            android:name="com.example.seltostube.MainActivity"
+48-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:35:13-41
+49            android:exported="true"
+49-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:13-36
+50            android:launchMode="singleTop" >
+50-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:37:13-43
+51            <intent-filter>
+51-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:38:13-41:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:39:17-69
+52-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:39:25-66
 53
-54                <data android:mimeType="text/plain" />
-54-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:17-55
-54-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:36:23-52
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:40:17-77
+54-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:40:27-74
 55            </intent-filter>
-56        </activity>
-57
-58        <!-- Car screen -->
-59        <service
-59-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:41:9-48:19
-60            android:name="com.example.seltostube.TubeCarAppService"
-60-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:42:13-46
-61            android:exported="true" >
-61-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:43:13-36
-62            <intent-filter>
-62-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:13-47:29
-63                <action android:name="androidx.car.app.CarAppService" />
-63-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:17-73
-63-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:25-70
-64
-65                <category android:name="androidx.car.app.category.NAVIGATION" />
-65-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:17-81
-65-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:27-78
-66            </intent-filter>
-67        </service>
-68        <service
-68-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:24:9-34:19
-69            android:name="androidx.car.app.CarAppMetadataHolderService"
-69-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:25:13-72
-70            android:enabled="false"
-70-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:26:13-36
-71            android:exported="false"
-71-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:27:13-37
-72            android:process="" >
-72-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:28:13-31
-73            <meta-data
-73-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:31:13-33:89
-74                android:name="androidx.car.app.CarAppMetadataHolderService.CAR_HARDWARE_MANAGER"
-74-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:32:17-97
-75                android:value="androidx.car.app.hardware.ProjectedCarHardwareManager" />
-75-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:33:17-86
-76        </service>
-77
-78        <activity
-78-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:31:9-34:75
-79            android:name="androidx.car.app.CarAppPermissionActivity"
-79-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:32:13-69
-80            android:exported="false"
-80-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:33:13-37
-81            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-81-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:34:13-72
-82
-83        <receiver
-83-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:36:9-38:40
-84            android:name="androidx.car.app.notification.CarAppNotificationBroadcastReceiver"
-84-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:37:13-93
-85            android:exported="false" />
-85-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:38:13-37
-86    </application>
-87
-88</manifest>
+56            <!-- "Share" a YouTube / Netflix / Prime Video / JioHotstar link to this app -->
+57            <intent-filter>
+57-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:43:13-47:29
+58                <action android:name="android.intent.action.SEND" />
+58-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:17-69
+58-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:44:25-66
+59
+60                <category android:name="android.intent.category.DEFAULT" />
+60-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:17-76
+60-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:27-73
+61
+62                <data android:mimeType="text/plain" />
+62-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:17-55
+62-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:46:23-52
+63            </intent-filter>
+64            <!-- "Hey Google, play <something> on SeltosTube" -->
+65            <intent-filter>
+65-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:49:13-52:29
+66                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+66-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:50:17-86
+66-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:50:25-83
+67
+68                <category android:name="android.intent.category.DEFAULT" />
+68-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:17-76
+68-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:45:27-73
+69            </intent-filter>
+70        </activity>
+71
+72        <!-- Phone screen: sign in to a service (the car screen has no keyboard) -->
+73        <activity
+73-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:56:9-58:40
+74            android:name="com.example.seltostube.SignInActivity"
+74-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:57:13-43
+75            android:exported="false" />
+75-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:58:13-37
+76
+77        <!-- Car screen -->
+78        <service
+78-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:61:9-68:19
+79            android:name="com.example.seltostube.TubeCarAppService"
+79-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:62:13-46
+80            android:exported="true" >
+80-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:63:13-36
+81            <intent-filter>
+81-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:64:13-67:29
+82                <action android:name="androidx.car.app.CarAppService" />
+82-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:65:17-73
+82-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:65:25-70
+83
+84                <category android:name="androidx.car.app.category.NAVIGATION" />
+84-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:66:17-81
+84-->C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:66:27-78
+85            </intent-filter>
+86        </service>
+87        <service
+87-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:24:9-34:19
+88            android:name="androidx.car.app.CarAppMetadataHolderService"
+88-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:25:13-72
+89            android:enabled="false"
+89-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:26:13-36
+90            android:exported="false"
+90-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:27:13-37
+91            android:process="" >
+91-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:28:13-31
+92            <meta-data
+92-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:31:13-33:89
+93                android:name="androidx.car.app.CarAppMetadataHolderService.CAR_HARDWARE_MANAGER"
+93-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:32:17-97
+94                android:value="androidx.car.app.hardware.ProjectedCarHardwareManager" />
+94-->[androidx.car.app:app-projected:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\78ad2e8340779c1fb4bc6b8ff9027fd6\transformed\app-projected-1.4.0\AndroidManifest.xml:33:17-86
+95        </service>
+96
+97        <activity
+97-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:31:9-34:75
+98            android:name="androidx.car.app.CarAppPermissionActivity"
+98-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:32:13-69
+99            android:exported="false"
+99-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:33:13-37
+100            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+100-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:34:13-72
+101
+102        <receiver
+102-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:36:9-38:40
+103            android:name="androidx.car.app.notification.CarAppNotificationBroadcastReceiver"
+103-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:37:13-93
+104            android:exported="false" />
+104-->[androidx.car.app:app:1.4.0] C:\Users\Ankit\.gradle\caches\transforms-4\d84f59a2fc374ad078daf1e63c485b53\transformed\app-1.4.0\AndroidManifest.xml:38:13-37
+105    </application>
+106
+107</manifest>

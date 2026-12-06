@@ -56,6 +56,7 @@ dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
 drawable ic_forward
+drawable ic_mic
 drawable ic_pause
 drawable ic_play
 drawable ic_rewind

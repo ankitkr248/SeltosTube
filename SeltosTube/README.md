@@ -1,8 +1,8 @@
-# SeltosTube – your own YouTube app for Android Auto
+# SeltosTube – your own video app for Android Auto
 
-Shows YouTube (m.youtube.com) on the Kia Seltos screen through Android Auto. No ads in the app itself (YouTube's own ads may still play unless you have YouTube Premium).
+Shows YouTube, Netflix, Prime Video and JioHotstar (their websites) on the Kia Seltos screen through Android Auto. No ads in the app itself (YouTube's own ads may still play unless you have YouTube Premium).
 
-**Watch only when parked.**
+**The driver must not watch while driving.** When the car moves, video is hidden until a passenger taps "Allow video".
 
 ## What you need
 - A Windows/Mac/Linux computer with Android Studio (free): https://developer.android.com/studio
@@ -14,6 +14,7 @@ Shows YouTube (m.youtube.com) on the Kia Seltos screen through Android Auto. No 
 3. In Android Studio: File → Open → select the `SeltosTube` folder → Trust project.
 4. Wait for "Gradle sync" to finish (first time takes a few minutes, needs internet).
 5. Menu: Build → Build App Bundle(s) / APK(s) → Build APK(s).
+   If sync fails with a Java version error: Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK → pick a JDK 17 or 21 (e.g. jbr-21).
 6. Click "locate" in the popup. The file is `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## 2. Install on the POCO X5 Pro
@@ -33,23 +34,31 @@ Or install directly from Android Studio:
 ## 4. Use it
 - Connect Android Auto in the car and tap **SeltosTube** on the car screen.
 - Tap videos on the car screen to play them. Swipe to scroll (tap the pan/arrows button first if swiping does nothing).
-- Use **Back** and **Home** at the top of the car screen.
-- Use the **⏪ 10s / ▶ Play-Pause / ⏩ 10s** buttons on the right side of the car screen instead of YouTube's small controls.
-- To search: open SeltosTube on the phone, type a search, tap "Show on car screen". Or in the YouTube app tap Share → SeltosTube. Your recent searches appear as buttons on the phone screen.
-- **Driving lock:** the first time, the phone asks for permission to read car speed – tap Allow. When the car moves faster than about 2 km/h, the video is hidden (audio keeps playing) and taps are ignored. It comes back 3 seconds after the car stops. If the car can't report speed, a message on the car screen says the lock is off.
-- Sign in to YouTube once on the car screen (avatar → Sign in) and you stay signed in. With YouTube Premium that means no ads.
+- Buttons at the top of the car screen: **Back**, **Apps** (start page: YouTube / Netflix / Prime Video / JioHotstar), **🎤** (voice search) and, while moving, **Allow video / Hide video**.
+- Use the **⏪ 10s / ▶ Play-Pause / ⏩ 10s** buttons on the right side of the car screen instead of the sites' small controls.
+- **Sign in** on the phone: open SeltosTube on the phone → "Sign in to Netflix" (etc.). The car screen uses the same login. Do this once per service.
+- **Search by typing:** open SeltosTube on the phone, pick the service, type, tap "Show on car screen". Or in the YouTube/Netflix/Prime Video/JioHotstar app tap Share → SeltosTube. Recent searches appear as buttons.
+- **Search by voice:** tap 🎤 on the car screen and say what to find. It searches the service you're on. The first time, the phone asks for microphone permission – tap Allow. Uses the car's microphone on Android 13+, otherwise the phone's.
+- **"Hey Google, play lofi music on SeltosTube"** (on the phone) also works. Say a service name to pick it, e.g. "…stranger things on Netflix on SeltosTube".
+- **While driving:** the first time, the phone asks for permission to read car speed – tap Allow. When the car moves faster than about 2 km/h, the video is hidden (audio keeps playing). A passenger can tap **Allow video**; it then plays until Android Auto disconnects, and the next drive asks again. **Hide video** turns the lock back on.
 
 ## Troubleshooting
 - **App not on car screen:** Unknown sources got switched off (often after an Android Auto update). Turn it on again and re-tick it in Customize launcher.
 - **Black screen:** disconnect and reconnect Android Auto; check phone has internet.
 - **Taps land in the wrong place:** your Android Auto version may scale the screen; tell me and we can adjust.
 - **"Parked lock is off" message:** you refused the speed permission or the car doesn't send speed. Allow it in Settings → Apps → SeltosTube → Permissions, then reconnect.
-- **A link does nothing:** only YouTube pages open on the car screen ("Open App" and outside links are blocked on purpose).
+- **A link does nothing:** only YouTube, Netflix, Prime Video and JioHotstar pages open ("Open App" and outside links are blocked on purpose).
+- **Netflix / Prime Video / JioHotstar shows a black video or an error:** these use copy protection (DRM). Their websites may refuse to play inside an app, or the protected picture may not show on the Android Auto screen. Not something the app can fully fix.
+- **YouTube sign-in says "This browser or app may not be secure":** Google blocks sign-in inside apps. YouTube still works without signing in.
+- **Voice search: "Didn't catch that":** speak right after "Listening…"; make sure SeltosTube has Microphone permission and the Google app is installed.
 - **No sound:** turn up media volume on the car; make sure the car source is Android Auto.
 
 ## How it works (files)
 - `TubeCarAppService.kt` – the entry point Android Auto starts.
-- `PlayerScreen.kt` – registers as a navigation-style app so it gets a drawing surface on the car screen, puts a WebView on it, forwards taps and swipes, and adds the playback buttons and driving overlay.
+- `PlayerScreen.kt` – registers as a navigation-style app so it gets a drawing surface on the car screen, puts a WebView on it, forwards taps and swipes, and adds the buttons and driving overlay.
+- `Service.kt` – the supported services: start page, search address, desktop or mobile site.
+- `CarBrowser.kt` – connects the phone screen to the car screen; start page, allowed sites, DRM permission, desktop/mobile site switching.
 - `SpeedWatcher.kt` – reads car speed through Android Auto and reports moving/stopped.
-- `MainActivity.kt` – phone screen for typing searches, recent searches, and receiving shared YouTube links.
-- `CarBrowser.kt` – connects the phone screen to the car screen; cleans up YouTube links and keeps the car screen on YouTube.
+- `VoiceSearch.kt` – the 🎤 button: car microphone → speech recognition → search.
+- `MainActivity.kt` – phone screen: search, recent searches, sign-in buttons, shared links, "Hey Google".
+- `SignInActivity.kt` – phone browser for signing in; the car screen shares its login.

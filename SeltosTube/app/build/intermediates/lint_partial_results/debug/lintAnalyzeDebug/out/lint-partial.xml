@@ -13,7 +13,7 @@
     <map id="UnusedResources">
         <entry
             name="model"
-            string="array[hosts_allowlist_sample(R)],drawable[ic_forward(U),ic_pause(U),ic_play(U),ic_rewind(U)],xml[automotive_app_desc(U)];;;;"/>
+            string="array[hosts_allowlist_sample(R)],drawable[ic_forward(U),ic_mic(U),ic_pause(U),ic_play(U),ic_rewind(U)],xml[automotive_app_desc(U)];;;;"/>
     </map>
 
 </incidents>

@@ -177,21 +177,22 @@ document.getElementById(id).style.display = 'none';
 <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
   <header class="mdl-layout__header">
     <div class="mdl-layout__header-row">
-      <span class="mdl-layout-title">Lint Report: 21 warnings</span>
+      <span class="mdl-layout-title">Lint Report: 36 warnings</span>
       <div class="mdl-layout-spacer"></div>
-      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Sun Dec 06 16:12:17 IST 2026 by AGP (8.5.2)</nav>
+      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Sun Dec 06 16:24:31 IST 2026 by AGP (8.5.2)</nav>
     </div>
   </header>
   <div class="mdl-layout__drawer">
     <span class="mdl-layout-title">Issue Types</span>
     <nav class="mdl-navigation">
       <a class="mdl-navigation__link" href="#overview"><i class="material-icons">dashboard</i>Overview</a>
+      <a class="mdl-navigation__link" href="#InlinedApi"><i class="material-icons warning-icon">warning</i>Using inlined constants on older versions (4)</a>
       <a class="mdl-navigation__link" href="#OldTargetApi"><i class="material-icons warning-icon">warning</i>Target SDK attribute is not targeting latest version (1)</a>
       <a class="mdl-navigation__link" href="#GradleDependency"><i class="material-icons warning-icon">warning</i>Obsolete Gradle Dependency (2)</a>
       <a class="mdl-navigation__link" href="#PrivateResource"><i class="material-icons warning-icon">warning</i>Using private resources (1)</a>
       <a class="mdl-navigation__link" href="#ExportedService"><i class="material-icons warning-icon">warning</i>Exported service does not require permission (1)</a>
       <a class="mdl-navigation__link" href="#StaticFieldLeak"><i class="material-icons warning-icon">warning</i>Static Field Leaks (2)</a>
-      <a class="mdl-navigation__link" href="#SetTextI18n"><i class="material-icons warning-icon">warning</i>TextView Internationalization (14)</a>
+      <a class="mdl-navigation__link" href="#SetTextI18n"><i class="material-icons warning-icon">warning</i>TextView Internationalization (25)</a>
     </nav>
   </div>
   <main class="mdl-layout__content">
@@ -206,6 +207,9 @@ document.getElementById(id).style.display = 'none';
 <table class="overview">
 <tr><td class="countColumn"></td><td class="categoryColumn"><a href="#Correctness">Correctness</a>
 </td></tr>
+<tr>
+<td class="countColumn">4</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
+<a href="#InlinedApi">InlinedApi</a>: Using inlined constants on older versions</td></tr>
 <tr>
 <td class="countColumn">1</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#OldTargetApi">OldTargetApi</a>: Target SDK attribute is not targeting latest version</td></tr>
@@ -228,7 +232,7 @@ document.getElementById(id).style.display = 'none';
 <tr><td class="countColumn"></td><td class="categoryColumn"><a href="#Internationalization">Internationalization</a>
 </td></tr>
 <tr>
-<td class="countColumn">14</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
+<td class="countColumn">25</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#SetTextI18n">SetTextI18n</a>: TextView Internationalization</td></tr>
 <tr><td></td><td class="categoryColumn"><a href="#ExtraIssues">Included Additional Checks (5)</a>
 </td></tr>
@@ -242,7 +246,86 @@ Dismiss</button>            </div>
             </div>
           </section>
 <a name="Correctness"></a>
-<a name="OldTargetApi"></a>
+<a name="InlinedApi"></a>
+<section class="section--center mdl-grid mdl-grid--no-spacing mdl-shadow--2dp" id="InlinedApiCard" style="display: block;">
+            <div class="mdl-card mdl-cell mdl-cell--12-col">
+  <div class="mdl-card__title">
+    <h2 class="mdl-card__title-text">Using inlined constants on older versions</h2>
+  </div>
+              <div class="mdl-card__supporting-text">
+<div class="issue">
+<div class="warningslist">
+<span class="location"><a href="../../src/main/java/com/example/seltostube/VoiceSearch.kt">../../src/main/java/com/example/seltostube/VoiceSearch.kt</a>:122</span>: <span class="message">Field requires API level 33 (current min is 26): <code>android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE</code></span><br /><pre class="errorlines">
+<span class="lineno"> 119 </span>  private <span class="keyword">fun</span> streamCarMic(intent: Intent) {
+<span class="lineno"> 120 </span>      <span class="keyword">val</span> record = CarAudioRecord.create(carContext)
+<span class="lineno"> 121 </span>      <span class="keyword">val</span> (readEnd, writeEnd) = ParcelFileDescriptor.createPipe()
+<span class="caretline"><span class="lineno"> 122 </span>      intent.putExtra(<span class="warning">RecognizerIntent.EXTRA_AUDIO_SOURCE</span>, readEnd)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 123 </span>          .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, <span class="number">1</span>)
+<span class="lineno"> 124 </span>          .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+<span class="lineno"> 125 </span>          .putExtra(
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/VoiceSearch.kt">../../src/main/java/com/example/seltostube/VoiceSearch.kt</a>:123</span>: <span class="message">Field requires API level 33 (current min is 26): <code>android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_CHANNEL_COUNT</code></span><br /><pre class="errorlines">
+<span class="lineno"> 120 </span>  <span class="keyword">val</span> record = CarAudioRecord.create(carContext)
+<span class="lineno"> 121 </span>  <span class="keyword">val</span> (readEnd, writeEnd) = ParcelFileDescriptor.createPipe()
+<span class="lineno"> 122 </span>  intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, readEnd)
+<span class="caretline"><span class="lineno"> 123 </span>      .putExtra(<span class="warning">RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT</span>, <span class="number">1</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 124 </span>      .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+<span class="lineno"> 125 </span>      .putExtra(
+<span class="lineno"> 126 </span>          RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/VoiceSearch.kt">../../src/main/java/com/example/seltostube/VoiceSearch.kt</a>:124</span>: <span class="message">Field requires API level 33 (current min is 26): <code>android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_ENCODING</code></span><br /><pre class="errorlines">
+<span class="lineno"> 121 </span>  <span class="keyword">val</span> (readEnd, writeEnd) = ParcelFileDescriptor.createPipe()
+<span class="lineno"> 122 </span>  intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, readEnd)
+<span class="lineno"> 123 </span>      .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, <span class="number">1</span>)
+<span class="caretline"><span class="lineno"> 124 </span>      .putExtra(<span class="warning">RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING</span>, AudioFormat.ENCODING_PCM_16BIT)&nbsp;</span>
+<span class="lineno"> 125 </span>      .putExtra(
+<span class="lineno"> 126 </span>          RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,
+<span class="lineno"> 127 </span>          CarAudioRecord.AUDIO_CONTENT_SAMPLING_RATE
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/VoiceSearch.kt">../../src/main/java/com/example/seltostube/VoiceSearch.kt</a>:126</span>: <span class="message">Field requires API level 33 (current min is 26): <code>android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_SAMPLING_RATE</code></span><br /><pre class="errorlines">
+<span class="lineno"> 123 </span>      .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, <span class="number">1</span>)
+<span class="lineno"> 124 </span>      .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+<span class="lineno"> 125 </span>      .putExtra(
+<span class="caretline"><span class="lineno"> 126 </span>          <span class="warning">RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE</span>,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 127 </span>          CarAudioRecord.AUDIO_CONTENT_SAMPLING_RATE
+<span class="lineno"> 128 </span>      )
+<span class="lineno"> 129 </span>  recording = <span class="keyword">true</span></pre>
+
+</div>
+<div class="metadata"><div class="explanation" id="explanationInlinedApi" style="display: none;">
+This check scans through all the Android API field references in the application and flags certain constants, such as static final integers and Strings, which were introduced in later versions. These will actually be copied into the class files rather than being referenced, which means that the value is available even when running on older devices. In some cases that's fine, and in other cases it can result in a runtime crash or incorrect behavior. It depends on the context, so consider the code carefully and decide whether it's safe and can be suppressed or whether the code needs to be guarded.<br/>
+<br/>
+If you really want to use this API and don't need to support older devices just set the <code>minSdkVersion</code> in your <code>build.gradle</code> or <code>AndroidManifest.xml</code> files.<br/>
+<br/>
+If your code is <b>deliberately</b> accessing newer APIs, and you have ensured (e.g. with conditional execution) that this code will only ever be called on a supported platform, then you can annotate your class or method with the <code>@TargetApi</code> annotation specifying the local minimum SDK to apply, such as <code>@TargetApi(11)</code>, such that this check considers 11 rather than your manifest file's minimum SDK as the required API level.<br/>Note: This issue has an associated quickfix operation in Android Studio and IntelliJ IDEA.<br>
+To suppress this error, use the issue id "InlinedApi" as explained in the <a href="#SuppressInfo">Suppressing Warnings and Errors</a> section.<br/>
+<br/></div>
+</div>
+</div>
+<div class="chips">
+<span class="mdl-chip">
+    <span class="mdl-chip__text">InlinedApi</span>
+</span>
+<span class="mdl-chip">
+    <span class="mdl-chip__text">Correctness</span>
+</span>
+<span class="mdl-chip">
+    <span class="mdl-chip__text">Warning</span>
+</span>
+<span class="mdl-chip">
+    <span class="mdl-chip__text">Priority 6/10</span>
+</span>
+</div>
+              </div>
+              <div class="mdl-card__actions mdl-card--border">
+<button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="explanationInlinedApiLink" onclick="reveal('explanationInlinedApi');">
+Explain</button><button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="InlinedApiCardLink" onclick="hideid('InlinedApiCard');">
+Dismiss</button>            </div>
+            </div>
+          </section><a name="OldTargetApi"></a>
 <section class="section--center mdl-grid mdl-grid--no-spacing mdl-shadow--2dp" id="OldTargetApiCard" style="display: block;">
             <div class="mdl-card mdl-cell mdl-cell--12-col">
   <div class="mdl-card__title">
@@ -405,14 +488,14 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../src/main/AndroidManifest.xml">../../src/main/AndroidManifest.xml</a>:41</span>: <span class="message">Exported service does not require permission</span><br /><pre class="errorlines">
-<span class="lineno"> 38 </span>        <span class="tag">&lt;/activity></span>
-<span class="lineno"> 39 </span>
-<span class="lineno"> 40 </span>        <span class="comment">&lt;!-- Car screen --></span>
-<span class="caretline"><span class="lineno"> 41 </span>        <span class="tag">&lt;</span><span class="warning"><span class="tag">service</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="attribute">
-</span><span class="lineno"> 42 </span><span class="attribute">            </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">".TubeCarAppService"</span>
-<span class="lineno"> 43 </span>            <span class="prefix">android:</span><span class="attribute">exported</span>=<span class="value">"true"</span>>
-<span class="lineno"> 44 </span>            <span class="tag">&lt;intent-filter></span></pre>
+<span class="location"><a href="../../src/main/AndroidManifest.xml">../../src/main/AndroidManifest.xml</a>:61</span>: <span class="message">Exported service does not require permission</span><br /><pre class="errorlines">
+<span class="lineno"> 58 </span>            <span class="prefix">android:</span><span class="attribute">exported</span>=<span class="value">"false"</span> />
+<span class="lineno"> 59 </span>
+<span class="lineno"> 60 </span>        <span class="comment">&lt;!-- Car screen --></span>
+<span class="caretline"><span class="lineno"> 61 </span>        <span class="tag">&lt;</span><span class="warning"><span class="tag">service</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="attribute">
+</span><span class="lineno"> 62 </span><span class="attribute">            </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">".TubeCarAppService"</span>
+<span class="lineno"> 63 </span>            <span class="prefix">android:</span><span class="attribute">exported</span>=<span class="value">"true"</span>>
+<span class="lineno"> 64 </span>            <span class="tag">&lt;intent-filter></span></pre>
 
 </div>
 <div class="metadata"><div class="explanation" id="explanationExportedService" style="display: none;">
@@ -453,24 +536,23 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../src/main/java/com/example/seltostube/CarBrowser.kt">../../src/main/java/com/example/seltostube/CarBrowser.kt</a>:6</span>: <span class="message">Do not place Android context classes in static fields (static reference to <code>CarBrowser</code> which has field <code>webView</code> pointing to <code>WebView</code>); this is a memory leak</span><br /><pre class="errorlines">
-<span class="lineno">  3 </span>import android.net.Uri
-<span class="lineno">  4 </span>import android.webkit.WebView
-<span class="lineno">  5 </span>
-<span class="caretline"><span class="lineno">  6 </span><span class="warning"><span class="javadoc">/** Shared link between the phone screen and the car screen (same app process). */</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  7 </span><span class="keyword">object</span> CarBrowser {
-<span class="lineno">  8 </span>    const <span class="keyword">val</span> HOME = <span class="string">"https://m.youtube.com"</span>
-</pre>
+<span class="location"><a href="../../src/main/java/com/example/seltostube/CarBrowser.kt">../../src/main/java/com/example/seltostube/CarBrowser.kt</a>:12</span>: <span class="message">Do not place Android context classes in static fields (static reference to <code>CarBrowser</code> which has field <code>webView</code> pointing to <code>WebView</code>); this is a memory leak</span><br /><pre class="errorlines">
+<span class="lineno">   9 </span>import android.webkit.WebView
+<span class="lineno">  10 </span>import android.webkit.WebViewClient
+<span class="lineno">  11 </span>
+<span class="caretline"><span class="lineno">  12 </span><span class="warning"><span class="javadoc">/**</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="javadoc">
+</span><span class="lineno">  13 </span><span class="javadoc"> * Shared between the phone screen and the car screen (same app process):
+</span><span class="lineno">  14 </span><span class="javadoc"> * which page to show, which service is in use, and the web settings both screens use.
+</span><span class="lineno">  15 </span><span class="javadoc"> */</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/CarBrowser.kt">../../src/main/java/com/example/seltostube/CarBrowser.kt</a>:10</span>: <span class="message">Do not place Android context classes in static fields; this is a memory leak</span><br /><pre class="errorlines">
-<span class="lineno">  7 </span><span class="keyword">object</span> CarBrowser {
-<span class="lineno">  8 </span>    const <span class="keyword">val</span> HOME = <span class="string">"https://m.youtube.com"</span>
-<span class="lineno">  9 </span>
-<span class="caretline"><span class="lineno"> 10 </span>    <span class="warning"><span class="keyword">var</span> webView: WebView? = <span class="keyword">null</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 11 </span>    <span class="keyword">var</span> pendingUrl: String = HOME
-<span class="lineno"> 12 </span>
-<span class="lineno"> 13 </span>    <span class="javadoc">/**
-</span></pre>
+<span class="location"><a href="../../src/main/java/com/example/seltostube/CarBrowser.kt">../../src/main/java/com/example/seltostube/CarBrowser.kt</a>:20</span>: <span class="message">Do not place Android context classes in static fields; this is a memory leak</span><br /><pre class="errorlines">
+<span class="lineno">  17 </span>    <span class="javadoc">/** The start page with one tile per service. */</span>
+<span class="lineno">  18 </span>    const <span class="keyword">val</span> LAUNCHER = <span class="string">"seltostube:home"</span>
+<span class="lineno">  19 </span>
+<span class="caretline"><span class="lineno">  20 </span>    <span class="warning"><span class="keyword">var</span> webView: WebView? = <span class="keyword">null</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  21 </span>    <span class="keyword">var</span> pendingUrl: String = LAUNCHER
+<span class="lineno">  22 </span>
+<span class="lineno">  23 </span>    <span class="javadoc">/** Service of the last page shown; searches go there. */</span></pre>
 
 </div>
 <div class="metadata"><div class="explanation" id="explanationStaticFieldLeak" style="display: none;">
@@ -515,142 +597,252 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:28</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
-<span class="lineno">  25 </span>        <span class="keyword">if</span> (handleShare(intent)) <span class="keyword">return</span>
-<span class="lineno">  26 </span>
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno">  28 </span>            text = <span class="warning"><span class="string">"Type a YouTube search or paste a link, then tap the button. "</span> +</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  29 </span>                <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
-<span class="lineno">  30 </span>                <span class="string">"Video is hidden while the car is moving. Watch only when parked."</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span></pre>
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:36</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  33 </span>    <span class="keyword">if</span> (handleIntent(intent)) <span class="keyword">return</span>
+<span class="lineno">  34 </span>
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  36 </span>        text = <span class="warning"><span class="string">"Search or paste a link, then tap the button. "</span> +</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:28</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
-<span class="lineno">  25 </span>        <span class="keyword">if</span> (handleShare(intent)) <span class="keyword">return</span>
-<span class="lineno">  26 </span>
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno">  28 </span>            text = <span class="warning"><span class="string">"Type a YouTube search or paste a link, then tap the button. "</span> +</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  29 </span>                <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
-<span class="lineno">  30 </span>                <span class="string">"Video is hidden while the car is moving. Watch only when parked."</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span></pre>
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:36</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  33 </span>    <span class="keyword">if</span> (handleIntent(intent)) <span class="keyword">return</span>
+<span class="lineno">  34 </span>
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  36 </span>        text = <span class="warning"><span class="string">"Search or paste a link, then tap the button. "</span> +</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:28</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  25 </span>        <span class="keyword">if</span> (handleShare(intent)) <span class="keyword">return</span>
-<span class="lineno">  26 </span>
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno">  28 </span>            text = <span class="string">"</span><span class="warning"><span class="string">Type a YouTube search or paste a link, then tap the button. </span></span><span class="string">"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  29 </span>                <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
-<span class="lineno">  30 </span>                <span class="string">"Video is hidden while the car is moving. Watch only when parked."</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span></pre>
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:36</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  33 </span>    <span class="keyword">if</span> (handleIntent(intent)) <span class="keyword">return</span>
+<span class="lineno">  34 </span>
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  36 </span>        text = <span class="string">"</span><span class="warning"><span class="string">Search or paste a link, then tap the button. </span></span><span class="string">"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:29</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
-<span class="lineno">  26 </span>
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="lineno">  28 </span>            text = <span class="string">"Type a YouTube search or paste a link, then tap the button. "</span> +
-<span class="caretline"><span class="lineno">  29 </span>                <span class="warning"><span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span></span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  30 </span>                <span class="string">"Video is hidden while the car is moving. Watch only when parked."</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span>
-<span class="lineno">  32 </span>        }
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:37</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  34 </span>
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  36 </span>        text = <span class="string">"Search or paste a link, then tap the button. "</span> +
+<span class="caretline"><span class="lineno">  37 </span>            <span class="warning"><span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span></span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span>
+<span class="lineno">  40 </span>    }
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:29</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  26 </span>
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="lineno">  28 </span>            text = <span class="string">"Type a YouTube search or paste a link, then tap the button. "</span> +
-<span class="caretline"><span class="lineno">  29 </span>                <span class="string">"</span><span class="warning"><span class="string">Open SeltosTube on the car screen to watch.</span></span><span class="string">\n\n"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  30 </span>                <span class="string">"Video is hidden while the car is moving. Watch only when parked."</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span>
-<span class="lineno">  32 </span>        }
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:37</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  34 </span>
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  36 </span>        text = <span class="string">"Search or paste a link, then tap the button. "</span> +
+<span class="caretline"><span class="lineno">  37 </span>            <span class="string">"</span><span class="warning"><span class="string">Open SeltosTube on the car screen to watch.</span></span><span class="string">\n\n"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span>
+<span class="lineno">  40 </span>    }
 </pre>
 
-<button class="mdl-button mdl-js-button mdl-button--primary" id="SetTextI18nDivLink" onclick="reveal('SetTextI18nDiv');" />+ 9 More Occurrences...</button>
+<button class="mdl-button mdl-js-button mdl-button--primary" id="SetTextI18nDivLink" onclick="reveal('SetTextI18nDiv');" />+ 20 More Occurrences...</button>
 <div id="SetTextI18nDiv" style="display: none">
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:30</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  27 </span>        <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
-<span class="lineno">  28 </span>            text = <span class="string">"Type a YouTube search or paste a link, then tap the button. "</span> +
-<span class="lineno">  29 </span>                <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
-<span class="caretline"><span class="lineno">  30 </span>                <span class="string">"</span><span class="warning"><span class="string">Video is hidden while the car is moving. Watch only when parked.</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  31 </span>            textSize = <span class="number">16f</span>
-<span class="lineno">  32 </span>        }
-<span class="lineno">  33 </span>        <span class="keyword">val</span> input = EditText(<span class="keyword">this</span>).apply {
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:38</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  36 </span>        text = <span class="string">"Search or paste a link, then tap the button. "</span> +
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="caretline"><span class="lineno">  38 </span>            <span class="warning"><span class="string">"While the car moves, video is hidden until a passenger taps \"Allow video\"."</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span>
+<span class="lineno">  40 </span>    }
+<span class="lineno">  41 </span>    <span class="keyword">val</span> picker = RadioGroup(<span class="keyword">this</span>).apply {
 </pre>
 
 <span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:38</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  35 </span>            isSingleLine = <span class="keyword">true</span>
-<span class="lineno">  36 </span>            imeOptions = EditorInfo.IME_ACTION_GO
-<span class="lineno">  37 </span>        }
-<span class="caretline"><span class="lineno">  38 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"</span><span class="warning"><span class="string">Show on car screen</span></span><span class="string">"</span> }&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  39 </span>        recentTitle = TextView(<span class="keyword">this</span>).apply {
-<span class="lineno">  40 </span>            text = <span class="string">"\nRecent searches"</span>
-<span class="lineno">  41 </span>            textSize = <span class="number">16f</span></pre>
-
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:40</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
-<span class="lineno">  37 </span>        }
-<span class="lineno">  38 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"Show on car screen"</span> }
-<span class="lineno">  39 </span>        recentTitle = TextView(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno">  40 </span>            text = <span class="warning"><span class="string">"\nRecent searches"</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  41 </span>            textSize = <span class="number">16f</span>
-<span class="lineno">  42 </span>        }
-<span class="lineno">  43 </span>        recentList = LinearLayout(<span class="keyword">this</span>).apply { orientation = LinearLayout.VERTICAL }
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  36 </span>        text = <span class="string">"Search or paste a link, then tap the button. "</span> +
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="caretline"><span class="lineno">  38 </span>            <span class="string">"</span><span class="warning"><span class="string">While the car moves, video is hidden until a passenger taps </span></span><span class="string">\"Allow video\"."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span>
+<span class="lineno">  40 </span>    }
+<span class="lineno">  41 </span>    <span class="keyword">val</span> picker = RadioGroup(<span class="keyword">this</span>).apply {
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:40</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  37 </span>        }
-<span class="lineno">  38 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"Show on car screen"</span> }
-<span class="lineno">  39 </span>        recentTitle = TextView(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno">  40 </span>            text = <span class="string">"\n</span><span class="warning"><span class="string">Recent searches</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  41 </span>            textSize = <span class="number">16f</span>
-<span class="lineno">  42 </span>        }
-<span class="lineno">  43 </span>        recentList = LinearLayout(<span class="keyword">this</span>).apply { orientation = LinearLayout.VERTICAL }
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:38</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  35 </span>    <span class="keyword">val</span> info = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  36 </span>        text = <span class="string">"Search or paste a link, then tap the button. "</span> +
+<span class="lineno">  37 </span>            <span class="string">"Open SeltosTube on the car screen to watch.\n\n"</span> +
+<span class="caretline"><span class="lineno">  38 </span>            <span class="string">"While the car moves, video is hidden until a passenger taps \"</span><span class="warning"><span class="string">Allow video</span></span><span class="string">\"."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  39 </span>        textSize = <span class="number">16f</span>
+<span class="lineno">  40 </span>    }
+<span class="lineno">  41 </span>    <span class="keyword">val</span> picker = RadioGroup(<span class="keyword">this</span>).apply {
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:101</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno">  98 </span>        }
-<span class="lineno">  99 </span>        <span class="keyword">if</span> (items.isNotEmpty()) {
-<span class="lineno"> 100 </span>            recentList.addView(Button(<span class="keyword">this</span>).apply {
-<span class="caretline"><span class="lineno"> 101 </span>                text = <span class="string">"</span><span class="warning"><span class="string">Clear recent</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 102 </span>                setOnClickListener { Recent.clear(<span class="keyword">this</span><span class="annotation">@MainActivity</span>); showRecent() }
-<span class="lineno"> 103 </span>            })
-<span class="lineno"> 104 </span>        }
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:57</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  54 </span>            isSingleLine = <span class="keyword">true</span>
+<span class="lineno">  55 </span>            imeOptions = EditorInfo.IME_ACTION_GO
+<span class="lineno">  56 </span>        }
+<span class="caretline"><span class="lineno">  57 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"</span><span class="warning"><span class="string">Show on car screen</span></span><span class="string">"</span> }&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  58 </span>        <span class="keyword">val</span> signInTitle = TextView(<span class="keyword">this</span>).apply {
+<span class="lineno">  59 </span>            text = <span class="string">"\nSign in (once – the car screen remembers it)"</span>
+<span class="lineno">  60 </span>            textSize = <span class="number">16f</span></pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:59</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  56 </span>        }
+<span class="lineno">  57 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"Show on car screen"</span> }
+<span class="lineno">  58 </span>        <span class="keyword">val</span> signInTitle = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  59 </span>            text = <span class="warning"><span class="string">"\nSign in (once – the car screen remembers it)"</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  60 </span>            textSize = <span class="number">16f</span>
+<span class="lineno">  61 </span>        }
+<span class="lineno">  62 </span>        <span class="keyword">val</span> signIns = LinearLayout(<span class="keyword">this</span>).apply {
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:127</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
-<span class="lineno"> 124 </span>        <span class="keyword">val</span> web = createWebView(p)
-<span class="lineno"> 125 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
-<span class="lineno"> 126 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
-<span class="caretline"><span class="lineno"> 127 </span>            text = <span class="warning"><span class="string">"Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 128 </span>            textSize = <span class="number">28f</span>
-<span class="lineno"> 129 </span>            gravity = Gravity.CENTER
-<span class="lineno"> 130 </span>            setTextColor(Color.WHITE)
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:59</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  56 </span>        }
+<span class="lineno">  57 </span>        <span class="keyword">val</span> send = Button(<span class="keyword">this</span>).apply { text = <span class="string">"Show on car screen"</span> }
+<span class="lineno">  58 </span>        <span class="keyword">val</span> signInTitle = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  59 </span>            text = <span class="string">"\n</span><span class="warning"><span class="string">Sign in (once – the car screen remembers it)</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  60 </span>            textSize = <span class="number">16f</span>
+<span class="lineno">  61 </span>        }
+<span class="lineno">  62 </span>        <span class="keyword">val</span> signIns = LinearLayout(<span class="keyword">this</span>).apply {
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:127</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno"> 124 </span>        <span class="keyword">val</span> web = createWebView(p)
-<span class="lineno"> 125 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
-<span class="lineno"> 126 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
-<span class="caretline"><span class="lineno"> 127 </span>            text = <span class="string">"</span><span class="warning"><span class="string">Video hidden while driving.</span></span><span class="string">\nAudio keeps playing.\n\nPark to watch."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 128 </span>            textSize = <span class="number">28f</span>
-<span class="lineno"> 129 </span>            gravity = Gravity.CENTER
-<span class="lineno"> 130 </span>            setTextColor(Color.WHITE)
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:66</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  63 </span>       orientation = LinearLayout.VERTICAL
+<span class="lineno">  64 </span>       <span class="keyword">for</span> (s <span class="keyword">in</span> Service.entries) {
+<span class="lineno">  65 </span>           addView(Button(<span class="keyword">this</span><span class="annotation">@MainActivity</span>).apply {
+<span class="caretline"><span class="lineno">  66 </span>               text = <span class="warning"><span class="string">"Sign in to ${</span>s.label<span class="string">}"</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  67 </span>               isAllCaps = <span class="keyword">false</span>
+<span class="lineno">  68 </span>               setOnClickListener {
+<span class="lineno">  69 </span>                   startActivity(Intent(<span class="keyword">this</span><span class="annotation">@MainActivity</span>, SignInActivity::<span class="keyword">class</span>.java)
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:127</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno"> 124 </span>        <span class="keyword">val</span> web = createWebView(p)
-<span class="lineno"> 125 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
-<span class="lineno"> 126 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
-<span class="caretline"><span class="lineno"> 127 </span>            text = <span class="string">"Video hidden while driving.\n</span><span class="warning"><span class="string">Audio keeps playing.</span></span><span class="string">\n\nPark to watch."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 128 </span>            textSize = <span class="number">28f</span>
-<span class="lineno"> 129 </span>            gravity = Gravity.CENTER
-<span class="lineno"> 130 </span>            setTextColor(Color.WHITE)
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:66</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  63 </span>       orientation = LinearLayout.VERTICAL
+<span class="lineno">  64 </span>       <span class="keyword">for</span> (s <span class="keyword">in</span> Service.entries) {
+<span class="lineno">  65 </span>           addView(Button(<span class="keyword">this</span><span class="annotation">@MainActivity</span>).apply {
+<span class="caretline"><span class="lineno">  66 </span>               text = <span class="string">"</span><span class="warning"><span class="string">Sign in to </span></span><span class="string">${</span>s.label<span class="string">}"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  67 </span>               isAllCaps = <span class="keyword">false</span>
+<span class="lineno">  68 </span>               setOnClickListener {
+<span class="lineno">  69 </span>                   startActivity(Intent(<span class="keyword">this</span><span class="annotation">@MainActivity</span>, SignInActivity::<span class="keyword">class</span>.java)
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:127</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
-<span class="lineno"> 124 </span>        <span class="keyword">val</span> web = createWebView(p)
-<span class="lineno"> 125 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
-<span class="lineno"> 126 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
-<span class="caretline"><span class="lineno"> 127 </span>            text = <span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n</span><span class="warning"><span class="string">Park to watch.</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 128 </span>            textSize = <span class="number">28f</span>
-<span class="lineno"> 129 </span>            gravity = Gravity.CENTER
-<span class="lineno"> 130 </span>            setTextColor(Color.WHITE)
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:76</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno">  73 </span>            }
+<span class="lineno">  74 </span>        }
+<span class="lineno">  75 </span>        recentTitle = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  76 </span>            text = <span class="warning"><span class="string">"\nRecent searches"</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  77 </span>            textSize = <span class="number">16f</span>
+<span class="lineno">  78 </span>        }
+<span class="lineno">  79 </span>        recentList = LinearLayout(<span class="keyword">this</span>).apply { orientation = LinearLayout.VERTICAL }
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:76</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno">  73 </span>            }
+<span class="lineno">  74 </span>        }
+<span class="lineno">  75 </span>        recentTitle = TextView(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno">  76 </span>            text = <span class="string">"\n</span><span class="warning"><span class="string">Recent searches</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  77 </span>            textSize = <span class="number">16f</span>
+<span class="lineno">  78 </span>        }
+<span class="lineno">  79 </span>        recentList = LinearLayout(<span class="keyword">this</span>).apply { orientation = LinearLayout.VERTICAL }
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/MainActivity.kt">../../src/main/java/com/example/seltostube/MainActivity.kt</a>:141</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>        }
+<span class="lineno"> 139 </span>        <span class="keyword">if</span> (items.isNotEmpty()) {
+<span class="lineno"> 140 </span>            recentList.addView(Button(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno"> 141 </span>                text = <span class="string">"</span><span class="warning"><span class="string">Clear recent</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>                setOnClickListener { Recent.clear(<span class="keyword">this</span><span class="annotation">@MainActivity</span>); showRecent() }
+<span class="lineno"> 143 </span>            })
+<span class="lineno"> 144 </span>        }
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:140</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno"> 137 </span>        <span class="keyword">val</span> web = createWebView(p)
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="caretline"><span class="lineno"> 140 </span>            text = <span class="warning"><span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span></span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"Allow video\" at the top."</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:140</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno"> 137 </span>        <span class="keyword">val</span> web = createWebView(p)
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="caretline"><span class="lineno"> 140 </span>            text = <span class="warning"><span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span> +</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"Allow video\" at the top."</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:140</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 137 </span>        <span class="keyword">val</span> web = createWebView(p)
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="caretline"><span class="lineno"> 140 </span>            text = <span class="string">"</span><span class="warning"><span class="string">Video hidden while driving.</span></span><span class="string">\nAudio keeps playing.\n\n"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"Allow video\" at the top."</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:140</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 137 </span>        <span class="keyword">val</span> web = createWebView(p)
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="caretline"><span class="lineno"> 140 </span>            text = <span class="string">"Video hidden while driving.\n</span><span class="warning"><span class="string">Audio keeps playing.</span></span><span class="string">\n\n"</span> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"Allow video\" at the top."</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:141</span>: <span class="message">Do not concatenate text displayed with <code>setText</code>. Use resource string with placeholders.</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="lineno"> 140 </span>            text = <span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span> +
+<span class="caretline"><span class="lineno"> 141 </span>                <span class="warning"><span class="string">"Passenger watching? Tap \"Allow video\" at the top."</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+<span class="lineno"> 144 </span>            setTextColor(Color.WHITE)
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:141</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="lineno"> 140 </span>            text = <span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span> +
+<span class="caretline"><span class="lineno"> 141 </span>                <span class="string">"</span><span class="warning"><span class="string">Passenger watching? Tap </span></span><span class="string">\"Allow video\" at the top."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+<span class="lineno"> 144 </span>            setTextColor(Color.WHITE)
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:141</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="lineno"> 140 </span>            text = <span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span> +
+<span class="caretline"><span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"</span><span class="warning"><span class="string">Allow video</span></span><span class="string">\" at the top."</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+<span class="lineno"> 144 </span>            setTextColor(Color.WHITE)
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/PlayerScreen.kt">../../src/main/java/com/example/seltostube/PlayerScreen.kt</a>:141</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>        <span class="keyword">val</span> contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
+<span class="lineno"> 139 </span>        <span class="keyword">val</span> drivingOverlay = TextView(ctx).apply {
+<span class="lineno"> 140 </span>            text = <span class="string">"Video hidden while driving.\nAudio keeps playing.\n\n"</span> +
+<span class="caretline"><span class="lineno"> 141 </span>                <span class="string">"Passenger watching? Tap \"Allow video\"</span><span class="warning"><span class="string"> at the top.</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>            textSize = <span class="number">26f</span>
+<span class="lineno"> 143 </span>            gravity = Gravity.CENTER
+<span class="lineno"> 144 </span>            setTextColor(Color.WHITE)
+</pre>
+
+<span class="location"><a href="../../src/main/java/com/example/seltostube/SignInActivity.kt">../../src/main/java/com/example/seltostube/SignInActivity.kt</a>:40</span>: <span class="message">String literal in <code>setText</code> can not be translated. Use Android resources instead.</span><br /><pre class="errorlines">
+<span class="lineno"> 37 </span>            }
+<span class="lineno"> 38 </span>        }
+<span class="lineno"> 39 </span>        <span class="keyword">val</span> done = Button(<span class="keyword">this</span>).apply {
+<span class="caretline"><span class="lineno"> 40 </span>            text = <span class="string">"</span><span class="warning"><span class="string">Done – use on car screen</span></span><span class="string">"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 41 </span>            setOnClickListener { finish() }
+<span class="lineno"> 42 </span>        }
+<span class="lineno"> 43 </span>        setContentView(LinearLayout(<span class="keyword">this</span>).apply {
 </pre>
 
 </div>

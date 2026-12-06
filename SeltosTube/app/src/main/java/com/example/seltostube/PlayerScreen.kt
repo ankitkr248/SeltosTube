@@ -12,19 +12,20 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.Gravity
 import android.view.InputDevice
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.car.app.AppManager
 import androidx.car.app.CarContext
+import androidx.car.app.CarToast
 import androidx.car.app.Screen
 import androidx.car.app.SurfaceCallback
 import androidx.car.app.SurfaceContainer
@@ -39,14 +40,14 @@ import androidx.lifecycle.LifecycleOwner
 
 /**
  * Car screen. Android Auto gives navigation apps a drawing surface; we put a
- * virtual display on it and show a WebView (YouTube) inside.
+ * virtual display on it and show a WebView (YouTube, Netflix, ...) inside.
  *
  * Layout on the virtual display:
  *   root (FrameLayout)
  *     content (FrameLayout, padded to the area the car's buttons never cover)
  *       WebView
- *       YouTube fullscreen video view (only while fullscreen)
- *     driving overlay (covers everything while the car is moving)
+ *       fullscreen video view (only while fullscreen)
+ *     driving overlay (covers everything while moving, until "Allow video" is tapped)
  */
 class PlayerScreen(carContext: CarContext) : Screen(carContext) {
 
@@ -63,7 +64,18 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
 
     private var isPlaying = false
 
-    private val speedWatcher = SpeedWatcher(carContext) { moving -> onMovingChanged(moving) }
+    /** "Allow video" was tapped: video may play while moving until Android Auto disconnects. */
+    private var videoAllowedWhileMoving = false
+
+    private val speedWatcher = SpeedWatcher(carContext) { updateLock() }
+    private val voiceSearch = VoiceSearch(carContext) { text ->
+        CarToast.makeText(carContext, "Searching ${CarBrowser.lastService.label}: $text",
+            CarToast.LENGTH_SHORT).show()
+        CarBrowser.open(text)
+    }
+
+    /** Video hidden and page taps ignored. */
+    private val isLocked get() = speedWatcher.isMoving && !videoAllowedWhileMoving
 
     private val surfaceCallback = object : SurfaceCallback {
         override fun onSurfaceAvailable(container: SurfaceContainer) {
@@ -102,7 +114,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
 
         // Swipe on the car touchscreen → scroll the page
         override fun onScroll(distanceX: Float, distanceY: Float) {
-            if (speedWatcher.isMoving || fullscreenView != null) return
+            if (isLocked || fullscreenView != null) return
             CarBrowser.webView?.scrollBy(distanceX.toInt(), distanceY.toInt())
         }
     }
@@ -113,6 +125,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
             override fun onCreate(owner: LifecycleOwner) = speedWatcher.start()
             override fun onDestroy(owner: LifecycleOwner) {
                 speedWatcher.stop()
+                voiceSearch.stop()
                 release()
             }
         })
@@ -124,12 +137,12 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
         val web = createWebView(p)
         val contentFrame = FrameLayout(ctx).apply { addView(web, matchParent()) }
         val drivingOverlay = TextView(ctx).apply {
-            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
-            textSize = 28f
+            text = "Video hidden while driving.\nAudio keeps playing.\n\n" +
+                "Passenger watching? Tap \"Allow video\" at the top."
+            textSize = 26f
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.BLACK)
-            visibility = if (speedWatcher.isMoving) View.VISIBLE else View.GONE
         }
         val rootFrame = FrameLayout(ctx).apply {
             setBackgroundColor(Color.BLACK)
@@ -145,33 +158,29 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
         overlay = drivingOverlay
         CarBrowser.webView = web
         applyPadding()
+        updateLock()
     }
 
-    @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
+    @SuppressLint("JavascriptInterface")
     private fun createWebView(p: Presentation): WebView = WebView(p.context).apply {
-        settings.javaScriptEnabled = true
-        settings.domStorageEnabled = true
-        settings.mediaPlaybackRequiresUserGesture = false
-
-        // Stay signed in to YouTube between drives (Premium = no ads).
-        CookieManager.getInstance().setAcceptCookie(true)
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+        CarBrowser.configure(this)
 
         // The page tells us when the video plays or pauses, so the button icon is right.
         addJavascriptInterface(PlayStateBridge(), "SeltosTube")
 
-        webViewClient = object : WebViewClient() {
-            // Only YouTube (and Google sign-in) may open; block "Open App" links etc.
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
-                !CarBrowser.isAllowed(request.url)
-
+        webViewClient = object : CarBrowser.Client() {
             override fun onPageFinished(view: WebView, url: String?) {
+                super.onPageFinished(view, url)
                 view.evaluateJavascript(PLAY_STATE_JS, null)
-                CookieManager.getInstance().flush()
+                invalidate()   // service may have changed
             }
         }
         webChromeClient = object : WebChromeClient() {
-            // YouTube fullscreen button → fill the car screen
+            // Netflix / Prime Video / JioHotstar need DRM permission to play.
+            override fun onPermissionRequest(request: PermissionRequest) =
+                CarBrowser.handlePermission(request)
+
+            // Fullscreen button → fill the car screen
             override fun onShowCustomView(view: View, callback: CustomViewCallback) {
                 fullscreenView?.let { content?.removeView(it) }
                 fullscreenView = view
@@ -185,7 +194,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
                 applyPadding()
             }
         }
-        loadUrl(CarBrowser.pendingUrl)
+        CarBrowser.load(this, CarBrowser.pendingUrl)
     }
 
     /** Fullscreen video uses the whole screen; web pages stay clear of the car's buttons. */
@@ -204,7 +213,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
     }
 
     private fun tap(x: Float, y: Float) {
-        if (speedWatcher.isMoving) return
+        if (isLocked) return
         val target: View = root ?: return
         val t = SystemClock.uptimeMillis()
         val down = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, x, y, 0)
@@ -217,21 +226,49 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
         up.recycle()
     }
 
-    private fun onMovingChanged(moving: Boolean) {
-        overlay?.visibility = if (moving) View.VISIBLE else View.GONE
+    /** Shows or hides the driving overlay and refreshes the buttons. */
+    private fun updateLock() {
+        overlay?.visibility = if (isLocked) View.VISIBLE else View.GONE
         invalidate()
     }
 
-    // ---- Playback buttons (work on the page's <video>) ----
+    private fun setVideoAllowed(allowed: Boolean) {
+        videoAllowedWhileMoving = allowed
+        CarToast.makeText(
+            carContext,
+            if (allowed) "Video allowed until Android Auto disconnects" else "Video hidden while driving",
+            CarToast.LENGTH_SHORT
+        ).show()
+        updateLock()
+    }
+
+    // ---- Playback buttons ----
 
     private fun togglePlay() = runOnVideo("if(v.paused)v.play();else v.pause();")
 
-    private fun seek(seconds: Int) =
-        runOnVideo("v.currentTime=Math.max(0,v.currentTime+($seconds));")
+    /**
+     * YouTube: move the video directly. Netflix, Prime Video and JioHotstar break if the
+     * video position is changed behind their back, so press the arrow keys instead
+     * (their players skip 10 s per press).
+     */
+    private fun seek(seconds: Int) {
+        val web = CarBrowser.webView ?: return
+        if (Service.of(web.url) == Service.YOUTUBE) {
+            runOnVideo("v.currentTime=Math.max(0,v.currentTime+($seconds));")
+        } else {
+            val key = if (seconds < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT
+            web.requestFocus()
+            web.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, key))
+            web.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, key))
+        }
+    }
 
+    /** Runs [js] with `v` = the biggest video on the page (skips small trailer previews). */
     private fun runOnVideo(js: String) {
         CarBrowser.webView?.evaluateJavascript(
-            "(function(){var v=document.querySelector('video');if(!v)return;$js})()", null
+            "(function(){var v=[].slice.call(document.querySelectorAll('video'))" +
+                ".sort(function(a,b){return b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight})[0];" +
+                "if(!v)return;$js})()", null
         )
     }
 
@@ -278,11 +315,29 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
                 }.build()
             )
             .addAction(
-                Action.Builder().setTitle("Home").setOnClickListener {
-                    CarBrowser.open(CarBrowser.HOME)
+                // Start page with YouTube / Netflix / Prime Video / JioHotstar
+                Action.Builder().setTitle("Apps").setOnClickListener {
+                    CarBrowser.go(CarBrowser.LAUNCHER)
                 }.build()
             )
-            .build()
+            .addAction(
+                Action.Builder().setIcon(icon(R.drawable.ic_mic))
+                    .setOnClickListener {
+                        runOnVideo("v.pause();")   // so the mic doesn't hear the video
+                        voiceSearch.start()
+                    }.build()
+            )
+        if (speedWatcher.isMoving) {
+            buttons.addAction(
+                if (videoAllowedWhileMoving) {
+                    Action.Builder().setTitle("Hide video")
+                        .setOnClickListener { setVideoAllowed(false) }.build()
+                } else {
+                    Action.Builder().setTitle("Allow video")
+                        .setOnClickListener { setVideoAllowed(true) }.build()
+                }
+            )
+        }
 
         // Right side of the screen: pan (lets swipes reach the page) + playback controls.
         val mapButtons = ActionStrip.Builder()
@@ -303,7 +358,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
             .build()
 
         return NavigationTemplate.Builder()
-            .setActionStrip(buttons)
+            .setActionStrip(buttons.build())
             .setMapActionStrip(mapButtons)
             .build()
     }
@@ -322,8 +377,8 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
               document.addEventListener('playing', on, true);
               document.addEventListener('pause', off, true);
               document.addEventListener('ended', off, true);
-              var v = document.querySelector('video');
-              if (v && !v.paused) on();
+              var vs = document.querySelectorAll('video');
+              for (var i = 0; i < vs.length; i++) if (!vs[i].paused) on();
             })();
         """
     }

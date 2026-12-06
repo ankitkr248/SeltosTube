@@ -1,3 +1,38 @@
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\VoiceSearch.kt:122: Warning: Field requires API level 33 (current min is 26): android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE [InlinedApi]
+        intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, readEnd)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\VoiceSearch.kt:123: Warning: Field requires API level 33 (current min is 26): android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_CHANNEL_COUNT [InlinedApi]
+            .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\VoiceSearch.kt:124: Warning: Field requires API level 33 (current min is 26): android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_ENCODING [InlinedApi]
+            .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\VoiceSearch.kt:126: Warning: Field requires API level 33 (current min is 26): android.speech.RecognizerIntent#EXTRA_AUDIO_SOURCE_SAMPLING_RATE [InlinedApi]
+                RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\build.gradle.kts:13: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
         targetSdk = 34
         ~~~~~~~~~~~~~~
@@ -44,7 +79,7 @@ C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\sel
 
    To fix this, copy the resource into your own project instead.
 
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:41: Warning: Exported service does not require permission [ExportedService]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:61: Warning: Exported service does not require permission [ExportedService]
         <service
          ~~~~~~~
 
@@ -56,10 +91,10 @@ C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\AndroidManifest.xml:
 
    https://goo.gle/ExportedService
 
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:6: Warning: Do not place Android context classes in static fields (static reference to CarBrowser which has field webView pointing to WebView); this is a memory leak [StaticFieldLeak]
-/** Shared link between the phone screen and the car screen (same app process). */
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:12: Warning: Do not place Android context classes in static fields (static reference to CarBrowser which has field webView pointing to WebView); this is a memory leak [StaticFieldLeak]
+/**
 ^
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:10: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\CarBrowser.kt:20: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
     var webView: WebView? = null
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -77,48 +112,81 @@ C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\sel
 
    ViewModel classes should never point to Views or non-application Contexts.
 
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
-            text = "Type a YouTube search or paste a link, then tap the button. " +
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:36: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Search or paste a link, then tap the button. " +
                    ^
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
-            text = "Type a YouTube search or paste a link, then tap the button. " +
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:36: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Search or paste a link, then tap the button. " +
                    ^
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:28: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
-            text = "Type a YouTube search or paste a link, then tap the button. " +
-                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:29: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:36: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Search or paste a link, then tap the button. " +
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:37: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
                 "Open SeltosTube on the car screen to watch.\n\n" +
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:29: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:37: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
                 "Open SeltosTube on the car screen to watch.\n\n" +
                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:30: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
-                "Video is hidden while the car is moving. Watch only when parked."
-                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:38: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                "While the car moves, video is hidden until a passenger taps \"Allow video\"."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:38: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "While the car moves, video is hidden until a passenger taps \"Allow video\"."
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:38: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "While the car moves, video is hidden until a passenger taps \"Allow video\"."
+                                                                               ~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:57: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
         val send = Button(this).apply { text = "Show on car screen" }
                                                 ~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:40: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:59: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "\nSign in (once – the car screen remembers it)"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:59: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "\nSign in (once – the car screen remembers it)"
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:66: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    text = "Sign in to ${s.label}"
+                           ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:66: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    text = "Sign in to ${s.label}"
+                            ~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:76: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
             text = "\nRecent searches"
                    ~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:76: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
             text = "\nRecent searches"
                       ~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:101: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\MainActivity.kt:141: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
                 text = "Clear recent"
                         ~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
-            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
-                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
-            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:140: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\n" +
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:140: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\n" +
+                   ^
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:140: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\n" +
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
-            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:140: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Video hidden while driving.\nAudio keeps playing.\n\n" +
                                                  ~~~~~~~~~~~~~~~~~~~~
-C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:127: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
-            text = "Video hidden while driving.\nAudio keeps playing.\n\nPark to watch."
-                                                                         ~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:141: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                "Passenger watching? Tap \"Allow video\" at the top."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:141: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "Passenger watching? Tap \"Allow video\" at the top."
+                 ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:141: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "Passenger watching? Tap \"Allow video\" at the top."
+                                           ~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\PlayerScreen.kt:141: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "Passenger watching? Tap \"Allow video\" at the top."
+                                                        ~~~~~~~~~~~~
+C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\seltostube\SignInActivity.kt:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Done – use on car screen"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~
 
    Explanation for issues of type "SetTextI18n":
    When calling TextView#setText
@@ -133,4 +201,4 @@ C:\Users\Ankit\Documents\SeltosTube\SeltosTube\app\src\main\java\com\example\sel
 
    https://developer.android.com/guide/topics/resources/localization.html
 
-0 errors, 21 warnings
+0 errors, 36 warnings

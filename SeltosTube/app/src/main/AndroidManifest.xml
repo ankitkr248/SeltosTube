@@ -5,8 +5,17 @@
     <!-- Lets the app draw on the car screen (navigation-style app) -->
     <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
     <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
-    <!-- Car speed: hide the video while the car is moving -->
+    <!-- Car speed: hide the video while the car is moving (until "Allow video") -->
     <uses-permission android:name="com.google.android.gms.permission.CAR_SPEED" />
+    <!-- Voice search from the car screen's mic button -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Lets the app find the phone's speech recognizer (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -24,18 +33,29 @@
         <!-- Phone screen: type a search or paste a link -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- "Share" a YouTube link to this app -->
+            <!-- "Share" a YouTube / Netflix / Prime Video / JioHotstar link to this app -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
+            <!-- "Hey Google, play <something> on SeltosTube" -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
+
+        <!-- Phone screen: sign in to a service (the car screen has no keyboard) -->
+        <activity
+            android:name=".SignInActivity"
+            android:exported="false" />
 
         <!-- Car screen -->
         <service
