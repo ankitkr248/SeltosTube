@@ -4,7 +4,6 @@ import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
 import androidx.car.app.CarContext
-import androidx.car.app.CarToast
 import androidx.car.app.hardware.CarHardwareManager
 import androidx.car.app.hardware.common.CarValue
 import androidx.car.app.hardware.common.OnCarDataAvailableListener
@@ -53,16 +52,13 @@ class SpeedWatcher(
             warn("This car can't report speed. Parked lock is off - watch only when parked.")
             return
         }
+        // The permission is requested by PlayerScreen together with the others.
         if (ContextCompat.checkSelfPermission(carContext, PERMISSION) ==
             PackageManager.PERMISSION_GRANTED
         ) {
             listen()
         } else {
-            // Shows a permission prompt on the phone.
-            carContext.requestPermissions(listOf(PERMISSION)) { granted, _ ->
-                if (PERMISSION in granted) listen()
-                else warn("Speed permission refused. Parked lock is off - watch only when parked.")
-            }
+            warn("Speed permission refused. Parked lock is off - watch only when parked.")
         }
     }
 
@@ -103,7 +99,5 @@ class SpeedWatcher(
         onMovingChanged(moving)
     }
 
-    private fun warn(text: String) {
-        CarToast.makeText(carContext, text, CarToast.LENGTH_LONG).show()
-    }
+    private fun warn(text: String) = CarNotifier.show(carContext, "Driving lock off", text)
 }

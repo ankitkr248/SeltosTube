@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <automotiveApp>
+    <!-- Video screen (car app library) -->
     <uses name="template" />
+    <!-- Media side: steering-wheel controls, Now playing, "Hey Google, play ... on SeltosTube" -->
+    <uses name="media" />
 </automotiveApp>

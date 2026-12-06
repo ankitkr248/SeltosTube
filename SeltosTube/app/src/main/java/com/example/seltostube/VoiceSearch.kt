@@ -15,7 +15,6 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.annotation.RequiresApi
 import androidx.car.app.CarContext
-import androidx.car.app.CarToast
 import androidx.car.app.media.CarAudioRecord
 import androidx.car.app.versioning.CarAppApiLevels
 import androidx.core.content.ContextCompat
@@ -110,7 +109,7 @@ class VoiceSearch(
             override fun onEvent(eventType: Int, params: Bundle?) {}
         })
         sr.startListening(intent)
-        toast("Listening… say what to search")
+        toast("Ready – say what to search")
         // Don't listen forever if the recognizer never hears the end of speech.
         handler.postDelayed({ recording = false; recognizer?.stopListening() }, MAX_LISTEN_MS)
     }
@@ -148,7 +147,5 @@ class VoiceSearch(
         }
     }
 
-    private fun toast(text: String) {
-        CarToast.makeText(carContext, text, CarToast.LENGTH_LONG).show()
-    }
+    private fun toast(text: String) = CarNotifier.show(carContext, "Voice search", text)
 }

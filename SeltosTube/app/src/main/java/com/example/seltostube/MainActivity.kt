@@ -2,7 +2,6 @@ package com.example.seltostube
 
 import android.app.Activity
 import android.app.SearchManager
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.MediaStore
@@ -107,16 +106,16 @@ class MainActivity : Activity() {
     }
 
     /** Sends text to the car; remembers searches. Returns true if it was sent. */
-    private fun sendToCar(text: String, service: Service = selected): Boolean {
+    private fun sendToCar(text: String, service: Service = selected, autoplay: Boolean = false): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return false
-        if (!CarBrowser.open(trimmed, service)) {
+        if (!CarBrowser.open(trimmed, service, autoplay)) {
             Toast.makeText(this, "Only YouTube, Netflix, Prime Video and JioHotstar links work",
                 Toast.LENGTH_LONG).show()
             return false
         }
         if (!trimmed.contains("://")) {
-            Recent.add(this, trimmed)
+            History.addSearch(this, trimmed)
             if (::recentList.isInitialized) showRecent()
         }
         val msg = if (CarBrowser.webView != null) "Sent to car screen"
@@ -126,7 +125,7 @@ class MainActivity : Activity() {
     }
 
     private fun showRecent() {
-        val items = Recent.load(this)
+        val items = History.searches(this)
         recentList.removeAllViews()
         recentTitle.visibility = if (items.isEmpty()) TextView.GONE else TextView.VISIBLE
         for (item in items) {
@@ -139,7 +138,7 @@ class MainActivity : Activity() {
         if (items.isNotEmpty()) {
             recentList.addView(Button(this).apply {
                 text = "Clear recent"
-                setOnClickListener { Recent.clear(this@MainActivity); showRecent() }
+                setOnClickListener { History.clearSearches(this@MainActivity); showRecent() }
             })
         }
     }
@@ -159,45 +158,10 @@ class MainActivity : Activity() {
             // "Hey Google, play SeltosTube" with nothing to search: just open the start page.
             CarBrowser.go(CarBrowser.LAUNCHER)
         } else {
-            sendToCar(text, serviceNamedIn(text) ?: CarBrowser.lastService)
+            val play = intent.action != Intent.ACTION_SEND
+            sendToCar(text, Service.namedIn(text) ?: CarBrowser.lastService, autoplay = play)
         }
         finish()
         return true
-    }
-
-    /** "stranger things netflix" → Netflix. */
-    private fun serviceNamedIn(text: String): Service? {
-        val t = text.lowercase()
-        return when {
-            "netflix" in t -> Service.NETFLIX
-            "prime" in t -> Service.PRIME_VIDEO
-            "hotstar" in t -> Service.HOTSTAR
-            "youtube" in t -> Service.YOUTUBE
-            else -> null
-        }
-    }
-
-    /** Last few searches, newest first, stored on the phone. */
-    private object Recent {
-        private const val PREFS = "recent"
-        private const val KEY = "searches"
-        private const val MAX = 8
-        private const val SEP = "\n"
-
-        fun load(ctx: Context): List<String> =
-            ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getString(KEY, "")!!
-                .split(SEP).filter { it.isNotBlank() }
-
-        fun add(ctx: Context, search: String) {
-            val oneLine = search.replace(SEP, " ")
-            val items = (listOf(oneLine) + load(ctx).filterNot { it.equals(oneLine, true) })
-                .take(MAX)
-            ctx.getSharedPreferences(PREFS, MODE_PRIVATE).edit()
-                .putString(KEY, items.joinToString(SEP)).apply()
-        }
-
-        fun clear(ctx: Context) {
-            ctx.getSharedPreferences(PREFS, MODE_PRIVATE).edit().remove(KEY).apply()
-        }
     }
 }

@@ -44,5 +44,39 @@ enum class Service(
         }
 
         fun of(url: String?): Service? = url?.let { of(Uri.parse(it)) }
+
+        /**
+         * Identifies a video page (for "Continue watching"), or null if [url] is not one,
+         * e.g. a home page with an autoplaying trailer.
+         */
+        fun watchKey(url: String?): String? {
+            val uri = url?.let { Uri.parse(it) } ?: return null
+            val seg = uri.pathSegments
+            return when (of(uri)) {
+                YOUTUBE -> when {
+                    seg.firstOrNull() == "watch" -> uri.getQueryParameter("v")?.let { "yt:$it" }
+                    seg.firstOrNull() == "shorts" -> seg.getOrNull(1)?.let { "yt:$it" }
+                    else -> null
+                }
+                NETFLIX -> seg.indexOf("watch").takeIf { it >= 0 }
+                    ?.let { seg.getOrNull(it + 1) }?.let { "nf:$it" }
+                PRIME_VIDEO -> seg.indexOf("detail").takeIf { it >= 0 }
+                    ?.let { seg.getOrNull(it + 1) }?.let { "pv:$it" }
+                HOTSTAR -> if ("watch" in seg) "hs:" + uri.path else null
+                null -> null
+            }
+        }
+
+        /** "stranger things on netflix" → Netflix. */
+        fun namedIn(text: String): Service? {
+            val t = text.lowercase()
+            return when {
+                "netflix" in t -> NETFLIX
+                "prime" in t -> PRIME_VIDEO
+                "hotstar" in t -> HOTSTAR
+                "youtube" in t -> YOUTUBE
+                else -> null
+            }
+        }
     }
 }

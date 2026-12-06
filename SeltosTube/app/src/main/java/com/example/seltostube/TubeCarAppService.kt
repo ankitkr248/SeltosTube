@@ -2,6 +2,7 @@ package com.example.seltostube
 
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.res.Configuration
 import androidx.car.app.CarAppService
 import androidx.car.app.Screen
 import androidx.car.app.Session
@@ -26,6 +27,14 @@ class TubeCarAppService : CarAppService() {
     }
 
     override fun onCreateSession(): Session = object : Session() {
-        override fun onCreateScreen(intent: Intent): Screen = PlayerScreen(carContext)
+        private var player: PlayerScreen? = null
+
+        override fun onCreateScreen(intent: Intent): Screen =
+            PlayerScreen(carContext).also { player = it }
+
+        // Car switched day/night (headlights): let the page follow.
+        override fun onCarConfigurationChanged(newConfiguration: Configuration) {
+            player?.onDarkModeChanged()
+        }
     }
 }
