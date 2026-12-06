@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.seltostube"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     buildTypes {
@@ -27,6 +27,16 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    // APK file name: SeltosTube.apk (debug) / SeltosTube-release.apk, instead of app-debug.apk
+    applicationVariants.all {
+        val variant = this
+        outputs.all {
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
+                if (variant.buildType.name == "debug") "SeltosTube.apk"
+                else "SeltosTube-${variant.buildType.name}.apk"
+        }
     }
 }
 

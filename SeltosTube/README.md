@@ -15,10 +15,10 @@ Shows YouTube, Netflix, Prime Video and JioHotstar (their websites) on the Kia S
 4. Wait for "Gradle sync" to finish (first time takes a few minutes, needs internet).
 5. Menu: Build → Build App Bundle(s) / APK(s) → Build APK(s).
    If sync fails with a Java version error: Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK → pick a JDK 17 or 21 (e.g. jbr-21).
-6. Click "locate" in the popup. The file is `app/build/outputs/apk/debug/app-debug.apk`.
+6. Click "locate" in the popup. The file is `app/build/outputs/apk/debug/SeltosTube.apk`.
 
 ## 2. Install on the POCO X5 Pro
-Easiest: copy `app-debug.apk` to the phone (USB, Google Drive, Telegram to yourself), open it with the file manager, allow "install unknown apps", and tap Install. Tap "Install anyway" if HyperOS warns.
+Easiest: copy `SeltosTube.apk` to the phone (USB, Google Drive, Telegram to yourself), open it with the file manager, allow "install unknown apps", and tap Install. Tap "Install anyway" if HyperOS warns.
 
 Or install directly from Android Studio:
 1. Phone: Settings → About phone → tap "OS version" 7 times (Developer options on).

@@ -3,6 +3,7 @@ package com.example.seltostube
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Presentation
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Rect
@@ -12,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.view.ContextThemeWrapper
+import android.view.Display
 import android.view.Gravity
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -83,13 +85,17 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
             val surface = container.surface ?: return
             val size = Triple(container.width, container.height, container.dpi)
             val vd = virtualDisplay
-            if (vd != null && size == displaySize) {
-                // Same screen size (e.g. car screen came back): reuse the page, keep playing.
+            if (vd != null) {
+                // Car screen came back, or changed size (full screen ↔ split-screen dashboard):
+                // keep the same page and video, just resize the display under it.
+                if (size != displaySize) {
+                    vd.resize(container.width, container.height, container.dpi)
+                    displaySize = size
+                    applyPadding()
+                }
                 vd.surface = surface
                 return
             }
-            // New or resized screen: a Presentation can't change size, so start fresh.
-            release()
             val dm = carContext.getSystemService(DisplayManager::class.java)
             val newVd = dm.createVirtualDisplay(
                 "SeltosTube", container.width, container.height, container.dpi, surface, 0
@@ -155,8 +161,26 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
 
     // ---- Page ----
 
+    /**
+     * Android closes a Presentation when its display changes size. Ours lives on our own
+     * virtual display, which we resize on purpose, so it ignores that and simply relays out.
+     * (We close it ourselves with dismiss().)
+     */
+    private class CarPresentation(ctx: Context, display: Display) : Presentation(ctx, display) {
+        override fun cancel() {}
+    }
+
     private fun buildPage(vd: VirtualDisplay) {
-        val p = Presentation(carContext, vd.display)
+        val p = CarPresentation(carContext, vd.display)
+        // Safety net: if Android closes the page anyway, build it again (reloads the page).
+        p.setOnDismissListener {
+            if (presentation === p) {
+                CarBrowser.webView?.url?.takeIf { CarBrowser.isAllowed(Uri.parse(it)) }
+                    ?.let { CarBrowser.pendingUrl = it }
+                releasePage()
+                virtualDisplay?.let { buildPage(it) }
+            }
+        }
         // A dark theme makes sites that follow the system setting (YouTube) show dark.
         pageIsDark = carContext.isDarkMode
         pageThemeOutdated = false
@@ -308,6 +332,9 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
 
     /** Removes the page but keeps the car display. */
     private fun releasePage() {
+        // Clear first so the dismiss listener knows this close is on purpose.
+        val p = presentation
+        presentation = null
         CarBrowser.webView?.let {
             CookieManager.getInstance().flush()
             it.destroy()
@@ -317,8 +344,7 @@ class PlayerScreen(carContext: CarContext) : Screen(carContext) {
         root = null
         content = null
         overlay = null
-        presentation?.dismiss()
-        presentation = null
+        p?.dismiss()
         CarBrowser.setPlaying(false)
     }
 

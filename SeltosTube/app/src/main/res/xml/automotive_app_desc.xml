@@ -3,5 +3,5 @@
     <!-- Video screen (car app library) -->
     <uses name="template" />
     <!-- Media side: steering-wheel controls, Now playing, "Hey Google, play ... on SeltosTube" -->
-    <uses name="media" />
+    <!-- <uses name="media" /> turned off so the video screen gets the icon -->
 </automotiveApp>

@@ -59,7 +59,9 @@
             android:name=".SignInActivity"
             android:exported="false" />
 
-        <!-- Media side in Android Auto: steering wheel, Now playing, "Hey Google" -->
+        <!-- Media side turned off: Android Auto shows only one icon per app, and the
+             media one was hiding the video screen.
+         Media side in Android Auto: steering wheel, Now playing, "Hey Google" 
         <service
             android:name=".MediaService"
             android:exported="true">
@@ -67,6 +69,7 @@
                 <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
+        -->
 
         <!-- Car screen -->
         <service
